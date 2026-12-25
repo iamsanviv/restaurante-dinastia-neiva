@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restaurante</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/sitio.css">
+</head>
+<body>
+<header class="top">
+  <div class="w">
+    <a class="logo" href="#inicio">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 30 4 12l9 8 7-12 7 12 9-8-2 18Z" stroke-linejoin="round"/><path d="M7 34h26"/><circle cx="4" cy="11" r="1.6" fill="currentColor"/><circle cx="20" cy="7" r="1.6" fill="currentColor"/><circle cx="36" cy="11" r="1.6" fill="currentColor"/></svg>
+      <span><b id="bName"></b><small id="bSub"></small></span>
+    </a>
+    <nav><a href="#carta">Carta</a><a href="#reservas">Reservas</a><a href="#visitanos">Visítanos</a></nav>
+    <button class="cartbtn" id="openCart" aria-label="Ver pedido">Mi pedido <i id="count">0</i></button>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="w">
+    <div>
+      <h1><span id="hKicker"></span><span id="hTitle" style="all:unset;display:block"></span></h1>
+      <p id="hText"></p>
+      <div class="cta"><a class="btn gold" href="#carta">Ver la carta y pedir</a><a class="btn ghost" href="#reservas">Reservar mesa</a></div>
+      <div class="status" id="status"><i></i><span>Consultando horario…</span></div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="viva" id="viva"><canvas id="vivaC" width="648" height="810" role="img"></canvas><span class="hint">Arrastra para mover la cámara</span></div>
+      <div class="tops" id="tops" role="group" aria-label="Los más pedidos"></div>
+      <div class="dish"><span><b id="dName"></b><small id="dPrice"></small></span><button class="btn gold" id="dAdd" type="button">Agregar</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="carta sec" id="carta">
+  <div class="w">
+    <h2>Nuestra carta</h2>
+    <p class="sub">Elige tus platos, personalízalos y envía el pedido por WhatsApp. Confirmamos disponibilidad y te enviamos los datos de pago.</p>
+    <div class="tabs" id="tabs" role="group" aria-label="Categorías"></div>
+    <div id="grid"></div>
+    <p class="note" id="alcohol" hidden>El exceso de alcohol es perjudicial para la salud. Prohíbase el expendio de bebidas embriagantes a menores de edad.</p>
+    <p class="note" id="sampleNote" hidden></p>
+  </div>
+</section>
+
+<section class="res sec" id="reservas">
+  <div class="w">
+    <div>
+      <h2>Reserva tu mesa</h2>
+      <p class="sub">Cumpleaños, aniversarios o una cena especial. Envíanos tu solicitud y te confirmamos por WhatsApp.</p>
+      <ul class="perks">
+        <li>Confirmación rápida por WhatsApp</li>
+        <li>Cuéntanos la ocasión y preparamos la mesa</li>
+        <li>Grupos y eventos empresariales</li>
+      </ul>
+    </div>
+    <form class="f" id="resForm" novalidate>
+      <label>Fecha<input type="date" id="rDate" required></label>
+      <label>Hora<input type="time" id="rTime" required></label>
+      <label>Personas<select id="rPeople"></select></label>
+      <label>Ocasión<select id="rOcc"><option>Cena</option><option>Cumpleaños</option><option>Aniversario</option><option>Reunión de trabajo</option><option>Otra</option></select></label>
+      <label class="full">Tu nombre<input id="rName" autocomplete="name" required placeholder="¿A nombre de quién?"></label>
+      <label class="full">Comentarios<textarea id="rNote" placeholder="Ej.: queremos una mesa cerca de la ventana"></textarea></label>
+      <p class="err" id="rErr" role="alert"></p>
+      <button class="btn gold full" type="submit">Solicitar reserva por WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<section class="visit sec" id="visitanos">
+  <div class="w">
+    <div class="box" id="boxDir"><h3>Dirección</h3><p id="vAddr"></p></div>
+    <div class="box" id="boxHor"><h3>Horario</h3><ul class="hours" id="vHours"></ul></div>
+    <div class="box"><h3>Contacto</h3><p>WhatsApp: <span id="vPhone"></span></p><p style="margin-top:12px"><a class="btn gold" id="vWa" href="#">Escríbenos</a></p></div>
+  </div>
+</section>
+<footer><span id="fName"></span> · Sitio web con pedidos y reservas por WhatsApp</footer>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Tu pedido">
+  <div class="dh"><h3>Tu pedido</h3><button class="x" id="closeCart" aria-label="Cerrar">×</button></div>
+  <div class="db" id="cartBody"></div>
+  <div class="df" id="cartFoot"></div>
+</aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast"></div>
+<script src="js/sitio.js"></script>
+</body>
+</html>

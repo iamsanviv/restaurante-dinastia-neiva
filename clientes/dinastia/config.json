@@ -2,6 +2,11 @@
   "nombre": "Dinastía",
   "subtitulo": "Lounge Restaurant",
   "lema": "Gastronomía mediterránea. Un concepto único",
+  "portada": {
+    "antetitulo": "Cocina mediterránea en Neiva",
+    "titulo": "Celebra en Dinastía",
+    "texto": "Pide a domicilio o reserva tu mesa en segundos. Tu pedido nos llega listo por WhatsApp."
+  },
   "colores": {
     "vino": "#9e1b2f",
     "dorado": "#c9a24a",
@@ -12,10 +17,31 @@
   "whatsappEsDePrueba": true,
   "telefonoReservas": "573224214167",
   "instagram": "https://www.instagram.com/dinastia__restaurant/",
-  "direccion": null,
-  "horario": null,
-  "pedidoMinimo": null,
-  "domicilio": null,
+  "direccion": "Cra. 8 #10-92, Local 201, Neiva, Huila",
+  "horario": [
+    [1, "12:00", "14:30"],
+    [1, "18:00", "21:30"],
+    [2, "12:00", "14:30"],
+    [2, "18:30", "21:30"],
+    [3, "12:00", "14:30"],
+    [3, "18:00", "21:30"],
+    [4, "12:00", "14:30"],
+    [4, "18:00", "21:30"],
+    [5, "12:00", "15:00"],
+    [5, "18:00", "22:30"],
+    [6, "12:00", "15:00"],
+    [6, "18:00", "22:30"],
+    [0, "12:00", "16:00"]
+  ],
+  "pedidoMinimo": 30000,
+  "domicilio": 5000,
+  "porConfirmar": [
+    "direccion",
+    "horario",
+    "pedidoMinimo",
+    "domicilio"
+  ],
+  "demo": true,
   "plato3d": "3d/plato.json",
   "destacados": [
     {
@@ -23,19 +49,25 @@
       "id": "paella-mediterranea-con-tinta-de-calamar-y-pulpo-a-la-parrilla",
       "nombreCorto": "Paella mediterránea",
       "modelo3d": "3d/paella/plato.json",
-      "precioPorConfirmar": true
+      "precioPorConfirmar": true,
+      "viva": "vivas/paella",
+      "cuadros": 41
     },
     {
       "puesto": 2,
       "id": "entrana-de-res-en-salsa-de-camarones",
       "nombreCorto": "Entraña en salsa de camarones",
-      "modelo3d": "3d/entrana/plato.json"
+      "modelo3d": "3d/entrana/plato.json",
+      "viva": "vivas/entrana",
+      "cuadros": 41
     },
     {
       "puesto": 3,
       "id": "carpaccio-de-lomo-de-res",
       "nombreCorto": "Carpaccio de lomo de res",
-      "modelo3d": "3d/carpaccio/plato.json"
+      "modelo3d": "3d/carpaccio/plato.json",
+      "viva": "vivas/carpaccio",
+      "cuadros": 41
     }
   ],
   "fotosAmbiente": [

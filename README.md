@@ -2,24 +2,32 @@
 
 ```
 plantilla/              código común a todos los restaurantes
+  index.html, css/, js/sitio.js   el sitio: carta, pedido por WhatsApp y reservas
   js/plato3d.js         plato 3D por piezas (Three.js r128), lee 3d/plato.json
   js/volumen.js         silueta → volumen (de la skill fotos-a-3d de Helados Nini)
-  destacados.html       los más pedidos, en 3D: destacados.html?cliente=dinastia
+  destacados.html       prueba con los modelos 3D; el sitio no la usa
   visor-3d.html         para revisar un plato: visor-3d.html?cliente=dinastia&plato=paella
+herramientas/armar.py   arma dist/<cliente>/ para publicar
 clientes/<cliente>/
   config.json           datos, colores, WhatsApp y carta
   fotos/                <id del plato>.webp
+  vivas/<plato>/        cuadros del video real para la portada
   3d/                   burrata: texturas, plato.json y fuente/generar.py
   3d/<plato>/           paella, entrana, carpaccio: texturas y plato.json
 ```
 
-Ver en local: `python3 -m http.server 8000` en la raíz y abrir `/plantilla/visor-3d.html?cliente=dinastia`.
+Ver en local: `python3 -m http.server 8000` en la raíz y abrir `/plantilla/index.html?cliente=dinastia`.
+
+Publicar: `python3 herramientas/armar.py dinastia` y subir `dist/dinastia/`. Con `--suelto` sale además un solo archivo para mostrar.
+
+Cliente nuevo: copiar la estructura de `clientes/dinastia/` con su propio `config.json`.
 
 ## config.json
 
 - `precio` en pesos (la carta impresa dice `$38` = 38000). `available: false` = agotado.
 - `foto` solo en los platos que tienen una; `fotoPorConfirmar: true` = falta verificar que sea ese plato.
-- `destacados`: los más pedidos, por `puesto`. `modelo3d` apunta a su `plato.json`; si no carga, se muestra la `foto`.
+- `destacados`: los más pedidos, por `puesto`. `viva` es la carpeta de cuadros de la portada y `cuadros`, cuántos hay (`vivas-fuente.py` los saca del video).
+- `demo: true` marca los pedidos como prueba y muestra `porConfirmar` en la carta. Quitarlo al entregar.
 - `precioPorConfirmar: true` en un destacado = falta confirmar a qué plato de la carta corresponde.
 - `alcohol: true` en las categorías de licor.
 - `null` = dato pendiente. `whatsappEsDePrueba: true` = cambiarlo antes de entregar.
@@ -37,5 +45,6 @@ El video muestra cada plato solo por algunos lados. Lo que no se ve está comple
 ## Pendiente
 
 - Confirmar con Dinastía si la paella del video es la mediterránea ($78.900) o la clásica de mariscos y res ($70.900): el rótulo dice mediterránea, pero no se ven la tinta de calamar ni el pulpo que describe la carta.
-- Falta `dinastia-demo.html`: al recibirlo se separa en `plantilla/` y se conecta a `config.json`.
-- Dirección, horario, pedido mínimo y domicilio de Dinastía.
+- Confirmar dirección, horario, pedido mínimo y domicilio: vienen del demo.
+- Permiso de Dinastía para usar las fotos y el video.
+- Fotos de los platos que no tienen.
