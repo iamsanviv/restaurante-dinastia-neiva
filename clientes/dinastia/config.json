@@ -51,6 +51,7 @@
       "modelo3d": "3d/paella/plato.json",
       "precioPorConfirmar": true,
       "viva": "vivas/paella",
+      "sentido": 1,
       "cuadros": 41
     },
     {

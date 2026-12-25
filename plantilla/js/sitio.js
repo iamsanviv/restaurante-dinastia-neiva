@@ -123,13 +123,14 @@ if(!tops.length)$("stage").hidden=true;else{
   function pinta(){let k=Math.round(pos);if(!(F[k]&&F[k].ok)){k=-1;F.forEach((m,i)=>{if(m&&m.ok&&(k<0||Math.abs(i-pos)<Math.abs(k-pos)))k=i})}
     if(k<0||k===hecho)return;cx.drawImage(F[k],0,0,cv.width,cv.height);hecho=k}
   function ver(x){d=x;const it=find(d.id),n=d.cuadros,off=it.available===false;$("tops").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===d.id));
-    $("dName").textContent=d.nombreCorto;$("dPrice").textContent=money(it.precio);$("dAdd").disabled=off;$("dAdd").textContent=off?"Agotado":"Agregar";$("dAdd").setAttribute("aria-label",(off?"Agotado: ":"Agregar: ")+it.nombre);cv.setAttribute("aria-label",d.nombreCorto);
+    $("vivaT").textContent=d.ilustrativa?"Arrastra para girar el plato":"Arrastra para mover la cámara";$("ilus").hidden=!d.ilustrativa;$("dName").textContent=d.nombreCorto;$("dPrice").textContent=money(it.precio);$("dAdd").disabled=off;$("dAdd").textContent=off?"Agotado":"Agregar";$("dAdd").setAttribute("aria-label",(off?"Agotado: ":"Agregar: ")+it.nombre);cv.setAttribute("aria-label",d.nombreCorto);
     pos=meta=(n-1)/2;hecho=-1;t0=performance.now();F=cache[d.id]||(cache[d.id]=[]);const m=pide(d,Math.round(pos)),resto=()=>{for(let i=0;i<n;i++)pide(d,i)};m.ok?resto():(m.addEventListener("load",resto),m.addEventListener("error",resto))}
   $("tops").innerHTML=tops.map(d=>`<button type="button" data-id="${esc(d.id)}">${esc(d.nombreCorto)}</button>`).join("");
+  $("tops").hidden=tops.length<2;
   $("tops").onclick=e=>{const b=e.target.closest("button");if(b)ver(tops.find(d=>d.id===b.dataset.id))};
   $("dAdd").onclick=()=>choose(find(d.id));
   cv.onpointerdown=e=>{drag=true;lx=e.clientX;meta=pos;cv.setPointerCapture(e.pointerId);caja.classList.add("tocada")};
-  cv.onpointermove=e=>{if(!drag)return;meta=Math.max(0,Math.min(d.cuadros-1,meta-(e.clientX-lx)/cv.clientWidth*d.cuadros*1.2));lx=e.clientX};
+  cv.onpointermove=e=>{if(!drag)return;meta=Math.max(0,Math.min(d.cuadros-1,meta+(d.sentido||-1)*(e.clientX-lx)/cv.clientWidth*d.cuadros*1.2));lx=e.clientX};
   cv.onpointerup=cv.onpointercancel=()=>{if(!drag)return;drag=false;pausa=performance.now()+2500;t0=0};
   new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(cv);
   ver(tops[0]);

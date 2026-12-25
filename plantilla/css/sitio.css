@@ -133,3 +133,4 @@ footer{background:var(--d);color:#b3a9a3;font-size:13px;padding:22px 0;text-alig
 .tag.sf{position:static;display:inline-block}
 [hidden]{display:none!important}
 @media(max-width:820px){.stage{width:min(100%,400px);margin:0 auto}}
+.ilus{position:absolute;right:12px;top:12px;font-size:12px;color:#fff;background:rgba(18,16,18,.72);border-radius:999px;padding:4px 10px;pointer-events:none}

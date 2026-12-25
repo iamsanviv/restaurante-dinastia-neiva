@@ -26,7 +26,7 @@ Cliente nuevo: copiar la estructura de `clientes/dinastia/` con su propio `confi
 
 - `precio` en pesos (la carta impresa dice `$38` = 38000). `available: false` = agotado.
 - `foto` solo en los platos que tienen una; `fotoPorConfirmar: true` = falta verificar que sea ese plato.
-- `destacados`: los más pedidos, por `puesto`. `viva` es la carpeta de cuadros de la portada y `cuadros`, cuántos hay (`vivas-fuente.py` los saca del video).
+- `destacados`: los más pedidos, por `puesto`. `viva` es la carpeta de cuadros de la portada y `cuadros`, cuántos hay (`vivas-fuente.py` los saca del video). `sentido: 1` si la comida se mueve a la derecha al avanzar los cuadros. `ilustrativa: true` = toma generada con IA; muestra el rótulo «Imagen ilustrativa».
 - `demo: true` marca los pedidos como prueba y muestra `porConfirmar` en la carta. Quitarlo al entregar.
 - `precioPorConfirmar: true` en un destacado = falta confirmar a qué plato de la carta corresponde.
 - `alcohol: true` en las categorías de licor.
