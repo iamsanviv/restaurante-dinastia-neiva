@@ -4,24 +4,30 @@
 // Piezas (plato.json → piezas):
 //   plato   perfil [[r, alto]…] y borde (radio por ángulo); textura vista desde arriba
 //   relieve comida sobre el plato: textura con alfa + mapa de alturas, vistos desde arriba
+//   superficie comida medida en 3D (altura por punto, vista desde arriba) en un recuadro x/z
+//   calco   dibujo plano sobre la vajilla (el logo del plato)
 //   domo    medio elipsoide (burrata, bola de helado…): textura en (azimut, ángulo polar)
+//   torno   vajilla (platos hondos, sartenes, salseras): perfil [[r, alto, color]…]; `borde` opcional la hace ovalada u ondulada
+//           y `parejo` (radio medio) mantiene el mismo ancho de filo en toda la vuelta
+//   recorte ingrediente recortado de la foto e inflado: máscara (rojo) y relieve (verde) en un atlas; o, ex, ey, n lo ubican en 3D
+//   tubo    asas: puntos y grosor
 //   lamina  silueta → volumen (volumen.js) puesta sobre un plano inclinado (pan, hojas, tallos)
 (function (root) {
   'use strict';
   const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const img = (src) => new Promise((ok, no) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = () => no(new Error('No cargó ' + src)); i.src = src; });
 
-  // Canal rojo (0..1) de una imagen, con lectura bilineal en uv (v hacia abajo)
+  // Canal rojo (0..1) de una imagen, con lectura bilineal en uv (v hacia abajo); g: canal verde
   function mapa(im) {
     const c = document.createElement('canvas'), W = (c.width = im.naturalWidth), H = (c.height = im.naturalHeight);
     const x = c.getContext('2d'); x.drawImage(im, 0, 0);
-    const d = x.getImageData(0, 0, W, H).data, a = new Uint8Array(W * H);
-    for (let i = 0; i < a.length; i++) a[i] = d[i * 4];
+    const d = x.getImageData(0, 0, W, H).data, a = new Uint8Array(W * H), g = new Uint8Array(W * H);
+    for (let i = 0; i < a.length; i++) { a[i] = d[i * 4]; g[i] = d[i * 4 + 1]; }
     const leer = (u, v) => {
       const fx = clamp(u * W - 0.5, 0, W - 1), fy = clamp(v * H - 0.5, 0, H - 1), x0 = fx | 0, y0 = fy | 0, x1 = Math.min(x0 + 1, W - 1), y1 = Math.min(y0 + 1, H - 1);
       return lerp(lerp(a[y0 * W + x0], a[y0 * W + x1], fx - x0), lerp(a[y1 * W + x0], a[y1 * W + x1], fx - x0), fy - y0) / 255;
     };
-    return { a, W, H, leer };
+    return { a, g, W, H, leer };
   }
   function geo(pos, uv, index) {
     const g = new THREE.BufferGeometry();
@@ -63,6 +69,31 @@
       g.add(new THREE.Mesh(abajo, new THREE.MeshStandardMaterial({ color: new THREE.Color(p.color).convertSRGBToLinear(), roughness: 0.5 })));
       return g;
     },
+    torno(p, cam, T, M, amb) {
+      const per = p.perfil, n = p.borde && p.borde.length, c = p.centro || [0, 0, 0], S = 160, col = [], k = new THREE.Color();
+      const rb = (t) => { if (!n) return 1; const f = ((((t + Math.PI) / (2 * Math.PI)) % 1) + 1) % 1 * n, i = f | 0; return lerp(p.borde[i % n], p.borde[(i + 1) % n], f - i); };
+      const g = polar(per.length - 1, S, (q, t, j) => { const [r, y] = per[j], b = rb(t), R = p.parejo ? (r < 0.6 ? (r / 0.6) * (b - 0.4 * p.parejo) : b - (1 - r) * p.parejo) : r * b; return [c[0] + Math.cos(t) * R, c[1] + y, c[2] + Math.sin(t) * R, 0, 0]; });
+      per.forEach((q) => { k.set(q[2] || p.color).convertSRGBToLinear(); for (let i = 0; i <= S; i++) col.push(k.r, k.g, k.b); });
+      g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+      return new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: p.aspero == null ? 0.35 : p.aspero, metalness: p.metal || 0, envMap: amb(), envMapIntensity: p.reflejo == null ? 0.35 : p.reflejo }));
+    },
+    tubo(p, cam, T, M, amb) {
+      const c = new THREE.CatmullRomCurve3(p.puntos.map((q) => new THREE.Vector3(...q)));
+      return new THREE.Mesh(new THREE.TubeGeometry(c, 48, p.grosor, 10), new THREE.MeshStandardMaterial({ color: new THREE.Color(p.color).convertSRGBToLinear(), roughness: p.aspero || 0.3, metalness: p.metal || 0, envMap: amb(), envMapIntensity: p.reflejo || 1 }));
+    },
+    recorte(p, cam, T, M) {
+      const at = M[p.mascara], [x0, y0, w, h] = p.caja, m = new Uint8Array(w * h), rel = new Float32Array(w * h); // caja: px del atlas
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y0 + y) * at.W + x0 + x; m[y * w + x] = at.a[i]; rel[y * w + x] = at.g[i] / 255; }
+      const H = p.cuerpo, V = root.Volumen.build(m, w, h, p.malla || 56, { cuerpo: H, borde: p.borde || H, delgado: p.delgado || H, bordeDelgado: p.delgado || H, pared: p.pared == null ? 0.5 : p.pared, relieve: p.realce ? rel : null, relieveAlto: p.realce || 0 });
+      const N = V.pos.length / 3, pos = new Float32Array(N * 3), o = p.o, a = p.ex, b = p.ey, n = p.n, cv = p.curva || 0;
+      for (let i = 0; i < N; i++) {
+        const u = V.pos[i * 3] / V.aspect, v = V.pos[i * 3 + 1], z = V.pos[i * 3 + 2] - cv * (u * u + v * v) * 4; // ex/ey: ancho y alto completos; n: profundidad por alto de foto
+        for (let k = 0; k < 3; k++) pos[i * 3 + k] = o[k] + a[k] * u + b[k] * v + n[k] * z;
+      }
+      const uv = new Float32Array(N * 2);
+      for (let i = 0; i < N; i++) { uv[i * 2] = (x0 + V.uv[i * 2] * w) / at.W; uv[i * 2 + 1] = 1 - (y0 + (1 - V.uv[i * 2 + 1]) * h) / at.H; }
+      return new THREE.Mesh(geo(pos, uv, Array.from(V.index)), new THREE.MeshStandardMaterial({ map: T[p.textura], roughness: p.aspero || 0.5 }));
+    },
     relieve(p, cam, T, M) {
       const al = M[p.relieve], [cx, cz] = p.centro, [rx, rz] = p.radio;
       const g = polar(90, 200, (r, t) => {
@@ -71,13 +102,29 @@
       });
       return new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: T[p.textura], transparent: true, alphaTest: 0.35, roughness: 0.42 }));
     },
+    superficie(p, cam, T, M) { // caja: [x0, z0, x1, z1]; relieve: rojo = altura, verde = dónde hay comida
+      const m = M[p.relieve], [x0, z0, x1, z1] = p.caja, nx = p.malla || 220, nz = Math.round((nx * (z1 - z0)) / (x1 - x0)), pos = [], uv = [], hay = [], ix = [];
+      const f = { a: m.g, W: m.W, H: m.H }, ver = (u, v) => f.a[Math.min(f.H - 1, (v * f.H) | 0) * f.W + Math.min(f.W - 1, (u * f.W) | 0)];
+      for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const u = i / nx, v = j / nz; pos.push(lerp(x0, x1, u), p.base + p.alto * m.leer(u, v), lerp(z0, z1, v)); uv.push(u, 1 - v); hay.push(ver(u, v) > 60); }
+      for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1; if (hay[a] || hay[b] || hay[c] || hay[d]) ix.push(a, c, b, b, c, d); }
+      return new THREE.Mesh(geo(pos, uv, ix), new THREE.MeshStandardMaterial({ map: T[p.textura], transparent: true, alphaTest: 0.4, roughness: 0.42 }));
+    },
+    calco(p, cam, T) { // dibujo sobre la vajilla (logo): o centro, ex y ey completos
+      const o = p.o, a = p.ex, b = p.ey, pos = [], uv = [[0, 0], [1, 0], [1, 1], [0, 1]];
+      uv.forEach(([u, v]) => { for (let k = 0; k < 3; k++) pos.push(o[k] + a[k] * (u - 0.5) + b[k] * (v - 0.5)); });
+      return new THREE.Mesh(geo(pos, uv.flat(), [0, 1, 2, 0, 2, 3]), new THREE.MeshStandardMaterial({ map: T[p.textura], transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, roughness: 0.4 }));
+    },
     domo(p, cam, T, M) {
       const al = p.relieve && M[p.relieve], [cx, cy, cz] = p.centro, [rx, ry, rz] = p.radio, fin = p.hasta || 0.62;
       const g = polar(64, 128, (q, t) => {
         const po = q * Math.PI * fin, u = t / (2 * Math.PI), k = 1 + (al ? al.leer(u, q) * p.relieveAlto * Math.min(1, q * 8) : 0);
         return [cx + Math.sin(po) * Math.cos(t) * rx * k, cy + Math.cos(po) * ry * k, cz + Math.sin(po) * Math.sin(t) * rz * k, u, 1 - q];
       });
-      return new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: T[p.textura], roughness: 0.38 }));
+      if (p.caja) { // la textura es un recuadro del atlas
+        const a = M[p.mascara], [x, y, w, h] = p.caja, uv = g.attributes.uv;
+        for (let i = 0; i < uv.count; i++) uv.setXY(i, (x + uv.getX(i) * w) / a.W, 1 - (y + (1 - uv.getY(i)) * h) / a.H);
+      }
+      return new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: T[p.textura], roughness: p.aspero || 0.38 }));
     },
     lamina(p, cam, T, M) {
       const m = M[p.mascara], H = p.cuerpo || 0.1, bd = p.costado ? 0.22 : 0.8;
@@ -108,40 +155,51 @@
   };
 
   function montar(canvas, url, op) {
-    op = Object.assign({ girar: true, velocidad: 0.22, giro: 0, encuadre: 1.16 }, op);
+    op = Object.assign({ girar: true, velocidad: 0.22 }, op);
     const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const base = new URL(typeof url === 'string' ? url : '.', document.baseURI); // también acepta el objeto ya cargado
     let vivo = true, visible = true, raf = 0, ren, obs, ro; const escena = new THREE.Scene(), limpiar = [];
     const listo = (async () => {
       let cfg = url;
       if (typeof url === 'string') { const r = await fetch(base); if (!r.ok) throw new Error('No cargó ' + base); cfg = await r.json(); }
-      const ruta = (f) => f.startsWith('data:') ? f : new URL(f, base).href + (cfg.version ? '?v=' + cfg.version : '');
+      const ruta = (f) => cfg.archivos && cfg.archivos[f] ? cfg.archivos[f] : f.startsWith('data:') ? f : new URL(f, base).href + (cfg.version ? '?v=' + cfg.version : '');
       const T = {}, M = {}, tareas = [];
       ren = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
       ren.outputEncoding = THREE.sRGBEncoding; ren.shadowMap.enabled = true; ren.shadowMap.type = THREE.PCFSoftShadowMap; ren.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+      let entorno = null; // reflejos de salón: cielo cálido y dos lámparas (solo si hay vajilla)
+      const amb = () => {
+        if (entorno) return entorno.texture;
+        const e = new THREE.Scene(), caja = (c, i, x, y, z, s) => { const m = new THREE.Mesh(new THREE.BoxGeometry(s, s * 0.3, s), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(i) })); m.position.set(x, y, z); e.add(m); };
+        const s = new THREE.Mesh(new THREE.SphereGeometry(20, 24, 16), new THREE.MeshBasicMaterial({ side: THREE.BackSide, vertexColors: true })), q = s.geometry.attributes.position, k = [];
+        for (let i = 0; i < q.count; i++) { const t = clamp(q.getY(i) / 40 + 0.5, 0, 1); k.push(lerp(0.32, 0.95, t), lerp(0.27, 0.88, t), lerp(0.24, 0.82, t)); }
+        s.geometry.setAttribute('color', new THREE.Float32BufferAttribute(k, 3)); e.add(s);
+        caja('#fff2d8', 5, 6, 9, 5, 5); caja('#ffe0b0', 3, -8, 6, -4, 4);
+        const g = new THREE.PMREMGenerator(ren); entorno = g.fromScene(e, 0.03); g.dispose(); limpiar.push(() => entorno.dispose()); return entorno.texture;
+      };
       const aniso = ren.capabilities.getMaxAnisotropy();
       for (const p of cfg.piezas) {
         for (const k of ['textura', 'costado']) if (p[k] && !(p[k] in T)) { const n = p[k]; T[n] = null; tareas.push(img(ruta(n)).then((i) => { const t = new THREE.Texture(i); t.encoding = THREE.sRGBEncoding; t.anisotropy = aniso; t.needsUpdate = true; T[n] = t; })); }
-        for (const k of ['relieve', 'mascara']) if (p[k]) tareas.push(img(ruta(p[k])).then((i) => { M[p[k]] = mapa(i); }));
+        for (const k of ['relieve', 'mascara']) if (p[k] && !(p[k] in M)) { const n = p[k]; M[n] = null; tareas.push(img(ruta(n)).then((i) => { M[n] = mapa(i); })); }
       }
       await Promise.all(tareas); if (!vivo) return;
       const E = (cfg.camara.elevacion * Math.PI) / 180, cam = Object.assign({}, cfg.camara, { v: new THREE.Vector3(0, Math.sin(E), Math.cos(E)), u: new THREE.Vector3(0, Math.cos(E), -Math.sin(E)) });
-      const plato = new THREE.Group(); for (const p of cfg.piezas) plato.add(armar[p.tipo](p, cam, T, M));
+      const plato = new THREE.Group(); for (const p of cfg.piezas) plato.add(armar[p.tipo](p, cam, T, M, amb));
       plato.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); escena.add(plato);
       const L = Object.assign({ ambiente: 0.82, sol: 0.42 }, cfg.luz);
       escena.add(new THREE.HemisphereLight(0xffffff, 0xd8c8b8, L.ambiente));
       const sol = new THREE.DirectionalLight(0xfff1dd, L.sol); sol.position.set(1.8, 3, 1.2);
       sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024); sol.shadow.radius = 5; sol.shadow.bias = -0.0008; sol.shadow.normalBias = 0.012;
-      Object.assign(sol.shadow.camera, { left: -1.2, right: 1.2, top: 1.2, bottom: -1.2, near: 1, far: 6 }); escena.add(sol);
+      const sb = cfg.sombra || 1.2; Object.assign(sol.shadow.camera, { left: -sb, right: sb, top: sb, bottom: -sb, near: 0.5, far: 7 }); escena.add(sol);
       const C = new THREE.PerspectiveCamera(24, 1, 0.1, 50);
-      let giro = op.giro, vel = 0, elev = E, meta = E, arr = null, sueltoEn = -1e9, antes = performance.now();
+      const V3 = Object.assign({ giro: 0, encuadre: 1.16, altura: 0.07 }, cfg.vista, op); // por plato (plato.json → vista) o por página (op)
+      let giro = V3.giro, vel = 0, elev = E, meta = E, arr = null, sueltoEn = -1e9, antes = performance.now();
       const medir = () => {
         const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
         ren.setSize(w, h, false); C.aspect = w / h; C.updateProjectionMatrix(); pintar();
       };
       const pintar = () => {
-        const mitad = Math.tan((C.fov * Math.PI) / 360), dist = op.encuadre / (mitad * Math.min(C.aspect, lerp(1.25, 0.98, clamp((elev - 0.66) / 0.5, 0, 1))));
-        C.position.set(0, 0.07 + Math.sin(elev) * dist, Math.cos(elev) * dist); C.lookAt(0, 0.07, 0);
+        const mitad = Math.tan((C.fov * Math.PI) / 360), dist = V3.encuadre / (mitad * Math.min(C.aspect, lerp(1.25, 0.98, clamp((elev - 0.66) / 0.5, 0, 1))));
+        C.position.set(0, V3.altura + Math.sin(elev) * dist, Math.cos(elev) * dist); C.lookAt(0, V3.altura, 0);
         plato.rotation.y = giro; ren.render(escena, C);
       };
       const cuadro = (t) => {

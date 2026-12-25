@@ -14,10 +14,11 @@
 <script src="js/volumen.js"></script>
 <script src="js/plato3d.js"></script>
 <script>
-  // visor-3d.html?cliente=dinastia
-  const cliente = (new URLSearchParams(location.search).get('cliente') || 'dinastia').replace(/[^a-z0-9-]/g, '');
+  // visor-3d.html?cliente=dinastia&plato=paella (sin plato: 3d/plato.json)
+  const q = new URLSearchParams(location.search), id = (k, d) => (q.get(k) || d).replace(/[^a-z0-9-]/g, '');
+  const cliente = id('cliente', 'dinastia'), plato = id('plato', '');
   const m = document.getElementById('m');
-  window.visor = Plato3D.montar(document.getElementById('c'), '../clientes/' + cliente + '/3d/plato.json');
+  window.visor = Plato3D.montar(document.getElementById('c'), '../clientes/' + cliente + '/3d/' + (plato ? plato + '/' : '') + 'plato.json');
   visor.listo.then(() => { m.textContent = 'Arrastra para girar'; }, (e) => { m.textContent = 'No se pudo mostrar: ' + e.message; });
 </script>
 </html>

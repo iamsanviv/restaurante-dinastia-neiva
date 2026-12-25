@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Los más pedidos</title>
+<style>
+  :root{--vino:#9e1b2f;--dorado:#c9a24a;--grafito:#121012;--crema:#f8f6e9}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--grafito);color:var(--crema);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+  h1,h2,.puesto{font-family:Didot,"Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif;font-weight:400;text-wrap:balance;margin:0}
+  header{padding:clamp(40px,9vw,88px) 24px 8px;text-align:center}
+  h1{font-size:clamp(34px,7vw,64px);line-height:1.08}
+  header p{margin:12px 0 0;opacity:.75}
+  section{display:grid;align-items:center;max-width:1240px;margin:0 auto;padding:12px 0 56px}
+  .lienzo{position:relative;height:min(108vw,68svh);background:radial-gradient(closest-side,color-mix(in srgb,var(--vino) 26%,transparent),transparent 92%)}
+  canvas{display:block;width:100%;height:100%}
+  .lienzo img{position:absolute;inset:0;margin:auto;width:min(70%,360px);aspect-ratio:1;object-fit:cover;border-radius:12px}
+  .texto{padding:0 24px;max-width:560px}
+  .puesto{color:var(--dorado);font-size:20px}
+  h2{font-size:clamp(30px,5.6vw,48px);line-height:1.1;margin-top:4px}
+  .texto p{margin:14px 0 0;opacity:.82}
+  .pie{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:22px}
+  .precio{font-size:22px;font-variant-numeric:tabular-nums}
+  a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--vino);color:#fff;text-decoration:none;font-weight:600}
+  a:hover{background:color-mix(in srgb,var(--vino) 84%,#fff)} a:active{transform:scale(.98)}
+  a:focus-visible{outline:2px solid var(--dorado);outline-offset:3px}
+  @media(min-width:860px){section{grid-template-columns:1.35fr 1fr;padding:24px 24px 72px}section:nth-of-type(even){grid-template-columns:1fr 1.35fr}section:nth-of-type(even) .lienzo{order:2}.lienzo{height:min(52vw,78svh)}}
+</style>
+<header><h1>Los más pedidos</h1><p>Arrastra cada plato para verlo por todos los lados</p></header>
+<main id="lista"></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/volumen.js"></script>
+<script src="js/plato3d.js"></script>
+<script>
+  // destacados.html?cliente=dinastia — lee `destacados` de clientes/<cliente>/config.json
+  (async () => {
+    const lista = document.getElementById('lista'), id = (new URLSearchParams(location.search).get('cliente') || 'dinastia').replace(/[^a-z0-9-]/g, '');
+    const carpeta = '../clientes/' + id + '/', suelto = window.DATOS; // DATOS: versión de un solo archivo
+    let c; try { if (suelto) c = suelto.config; else { const r = await fetch(carpeta + 'config.json'); if (!r.ok) throw 0; c = await r.json(); } } catch (e) { lista.innerHTML = '<p style="padding:24px;text-align:center">No se pudo cargar la carta.</p>'; return; }
+    document.title = 'Los más pedidos · ' + c.nombre;
+    for (const k in c.colores) document.documentElement.style.setProperty('--' + k, c.colores[k]);
+    const platos = new Map(c.categorias.flatMap((g) => g.platos).map((p) => [p.id, p])), el = (t, x, k) => { const e = document.createElement(t); if (x) e.textContent = x; if (k) e.className = k; return e; };
+    window.visores = [];
+    const ver = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; ver.unobserve(e.target); e.target.montar(); }), { rootMargin: '60% 0px' });
+    for (const d of [...c.destacados].sort((a, b) => a.puesto - b.puesto)) {
+      const p = platos.get(d.id); if (!p || !p.available) continue;
+      const s = el('section'), l = el('div', '', 'lienzo'), t = el('div', '', 'texto'), cv = el('canvas'), pie = el('div', '', 'pie'), a = el('a', 'Pedir por WhatsApp');
+      cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', d.nombreCorto + ' en 3D'); l.append(cv);
+      a.href = 'https://wa.me/' + c.whatsapp + '?text=' + encodeURIComponent('Hola, quiero pedir: ' + p.nombre); a.target = '_blank'; a.rel = 'noopener';
+      pie.append(el('span', '$' + p.precio.toLocaleString('es-CO'), 'precio'), a); t.append(el('div', 'N.º ' + d.puesto, 'puesto'), el('h2', d.nombreCorto), el('p', p.descripcion), pie); s.append(l, t); lista.append(s);
+      cv.montar = () => { const v = Plato3D.montar(cv, suelto ? suelto.modelos[d.modelo3d] : carpeta + d.modelo3d); visores.push(v);
+        v.listo.catch(() => { cv.remove(); if (p.foto && !suelto) { const f = el('img'); f.src = carpeta + p.foto; f.alt = d.nombreCorto; l.append(f); } }); }; // sin 3D: la foto
+      ver.observe(cv);
+    }
+  })();
+</script>
+</html>

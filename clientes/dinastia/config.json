@@ -17,6 +17,27 @@
   "pedidoMinimo": null,
   "domicilio": null,
   "plato3d": "3d/plato.json",
+  "destacados": [
+    {
+      "puesto": 1,
+      "id": "paella-mediterranea-con-tinta-de-calamar-y-pulpo-a-la-parrilla",
+      "nombreCorto": "Paella mediterránea",
+      "modelo3d": "3d/paella/plato.json",
+      "precioPorConfirmar": true
+    },
+    {
+      "puesto": 2,
+      "id": "entrana-de-res-en-salsa-de-camarones",
+      "nombreCorto": "Entraña en salsa de camarones",
+      "modelo3d": "3d/entrana/plato.json"
+    },
+    {
+      "puesto": 3,
+      "id": "carpaccio-de-lomo-de-res",
+      "nombreCorto": "Carpaccio de lomo de res",
+      "modelo3d": "3d/carpaccio/plato.json"
+    }
+  ],
   "fotosAmbiente": [
     "fotos/ambiente/flambeado.webp",
     "fotos/ambiente/coctel-dinastia.webp",
@@ -108,7 +129,6 @@
           "precio": 60000,
           "descripcion": "Fino corte de res a la parrilla bañado en salsa de camarones, acompañado de papa rústica y ensalada de la casa mediterránea.",
           "foto": "fotos/entrana-de-res-en-salsa-de-camarones.webp",
-          "fotoPorConfirmar": true,
           "available": true
         },
         {
@@ -258,6 +278,7 @@
           "precio": 78900,
           "descripcion": "Paella de mariscos en tinta de sepia, camarón, langostino y pulpo a la brasa, acompañada de ensalada mediterránea y chips de plátano crocante.",
           "insignia": "Insignia del chef",
+          "foto": "fotos/paella-mediterranea-con-tinta-de-calamar-y-pulpo-a-la-parrilla.webp",
           "available": true
         },
         {
