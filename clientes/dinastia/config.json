@@ -1,0 +1,812 @@
+{
+  "nombre": "Dinastía",
+  "subtitulo": "Lounge Restaurant",
+  "lema": "Gastronomía mediterránea. Un concepto único",
+  "colores": {
+    "vino": "#9e1b2f",
+    "dorado": "#c9a24a",
+    "grafito": "#121012",
+    "crema": "#f8f6e9"
+  },
+  "whatsapp": "573122203384",
+  "whatsappEsDePrueba": true,
+  "telefonoReservas": "573224214167",
+  "instagram": "https://www.instagram.com/dinastia__restaurant/",
+  "direccion": null,
+  "horario": null,
+  "pedidoMinimo": null,
+  "domicilio": null,
+  "plato3d": "3d/plato.json",
+  "fotosAmbiente": [
+    "fotos/ambiente/flambeado.webp",
+    "fotos/ambiente/coctel-dinastia.webp",
+    "fotos/ambiente/coctel-tajin.webp",
+    "fotos/ambiente/brindis.webp",
+    "fotos/ambiente/cocteles-mesa.webp",
+    "fotos/ambiente/napolitana-burrata.webp"
+  ],
+  "categorias": [
+    {
+      "id": "entradas",
+      "nombre": "Entradas",
+      "platos": [
+        {
+          "id": "carpaccio-de-lomo-de-res",
+          "nombre": "Carpaccio de lomo de res",
+          "precio": 38000,
+          "descripcion": "Solomillo de res encostrado, tajado en finas láminas, coronado con salsa de anchoas, tomates cherry, reducción balsámica y mermelada de frutos del bosque. Acompañado con pan de masa madre integral al horno con mantequilla de finas hierbas y queso parmesano.",
+          "foto": "fotos/carpaccio-de-lomo-de-res.webp",
+          "available": true
+        },
+        {
+          "id": "albondigas-de-res-angus-al-horno",
+          "nombre": "Albóndigas de res Angus al horno",
+          "precio": 38000,
+          "descripcion": "Albóndigas de res a la napolitana gratinadas, con papas rústicas a las finas hierbas, mayonesa japonesa, miel y queso parmesano.",
+          "available": true
+        },
+        {
+          "id": "brochetas-de-langostinos-al-ajillo",
+          "nombre": "Brochetas de langostinos al ajillo",
+          "precio": 45000,
+          "descripcion": "Langostinos al ajillo parrillados (6 unidades), queso campesino frito, duraznos asados, pimentones asados y salsa de morrones, acompañado de chimichurri de la casa.",
+          "available": true
+        },
+        {
+          "id": "los-cuentos-de-ari",
+          "nombre": "Los cuentos de Ari",
+          "precio": 32000,
+          "descripcion": "San Jacobo o libritos de pollo españoles, rellenos de jamón de carne y queso, bañados en salsa de frutos amarillos, mayonesa japonesa y polvo de oro.",
+          "foto": "fotos/los-cuentos-de-ari.webp",
+          "available": true
+        },
+        {
+          "id": "pulpo-a-la-parrilla",
+          "nombre": "Pulpo a la parrilla",
+          "precio": 45000,
+          "descripcion": "Tentáculos de pulpo a la parrilla acompañados de puré cremoso de papa y queso azul, bañados en salsa morrón de la casa, mayonesa de la casa y aceite de oliva.",
+          "foto": "fotos/pulpo-a-la-parrilla.webp",
+          "available": true
+        },
+        {
+          "id": "ceviche-de-camaron-y-langostino",
+          "nombre": "Ceviche de camarón y langostino",
+          "precio": 35000,
+          "descripcion": "Ceviche de camarón, pesca blanca y langostino, acompañado de chips de plátano. Un clásico de la casa.",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "carnes",
+      "nombre": "Carnes",
+      "platos": [
+        {
+          "id": "filet-mignon-a-la-parrilla",
+          "nombre": "Filet mignon a la parrilla",
+          "precio": 68000,
+          "descripcion": "Medallón de lomo fino envuelto en tocineta ahumada, acompañado de salsa de champiñones, puré cremoso y ensalada de la casa mediterránea.",
+          "available": true
+        },
+        {
+          "id": "lomo-de-cerdo-al-vino",
+          "nombre": "Lomo de cerdo al vino",
+          "precio": 45000,
+          "descripcion": "Solomillo de cerdo sellado a la parrilla previamente ahumado en cocción lenta, en salsa de vino, acompañado de puré de papa criolla cremoso y ensalada de la casa mediterránea.",
+          "available": true
+        },
+        {
+          "id": "chata-de-res-a-la-parrilla-en-salsa-mostaza",
+          "nombre": "Chata de res a la parrilla en salsa mostaza",
+          "precio": 58000,
+          "descripcion": "Bife de chorizo parrillado, con excelente marmoleo y jugosidad, bañado en salsa mostaza ahumada, acompañado de papas criollas crocantes y ensalada mediterránea.",
+          "available": true
+        },
+        {
+          "id": "entrana-de-res-en-salsa-de-camarones",
+          "nombre": "Entraña de res en salsa de camarones",
+          "precio": 60000,
+          "descripcion": "Fino corte de res a la parrilla bañado en salsa de camarones, acompañado de papa rústica y ensalada de la casa mediterránea.",
+          "foto": "fotos/entrana-de-res-en-salsa-de-camarones.webp",
+          "fotoPorConfirmar": true,
+          "available": true
+        },
+        {
+          "id": "costillas-de-cerdo-a-la-bbq-jack-daniel-s",
+          "nombre": "Costillas de cerdo a la BBQ Jack Daniel's",
+          "precio": 58000,
+          "descripcion": "Costilla de cerdo americana a la parrilla previamente ahumada en cocción lenta, bañada en salsa barbacoa Jack Daniel's, acompañada de papas criollas crocantes a las finas hierbas y ensalada.",
+          "available": true
+        },
+        {
+          "id": "rib-eye-certified-angus-beef",
+          "nombre": "Rib-eye Certified Angus Beef",
+          "precio": 115000,
+          "descripcion": "Corte de res importado particularmente tierno, con buen porcentaje de marmoleo, flameado en licor de whisky, acompañado de papas artesanales crocantes y ensalada mediterránea.",
+          "available": true
+        },
+        {
+          "id": "lomo-de-res-a-la-espanola",
+          "nombre": "Lomo de res a la española",
+          "precio": 65000,
+          "descripcion": "Lomo fino de res a la parrilla en salsa de mariscos, trozos de jamón serrano. Acompañado de puré cremoso de patata y ensalada de la casa mediterránea.",
+          "foto": "fotos/lomo-de-res-a-la-espanola.webp",
+          "available": true
+        },
+        {
+          "id": "hamburguesa-de-costilla-de-res",
+          "nombre": "Hamburguesa de costilla de res",
+          "precio": 38000,
+          "descripcion": "Hamburguesa de costillas de res desmechada, tocineta, queso cheddar, mozzarella y vegetales frescos, acompañada de papas rústicas crocantes.",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "aves",
+      "nombre": "Aves",
+      "platos": [
+        {
+          "id": "milanesa-de-pollo-gratinada-a-la-margarita",
+          "nombre": "Milanesa de pollo gratinada a la margarita",
+          "precio": 55000,
+          "descripcion": "Milanesa de pollo apanada, en salsa napolitana, al horno, al estilo pizza margarita gratinada y acompañada de papas artesanales crocantes y ensalada mediterránea de la casa.",
+          "available": true
+        },
+        {
+          "id": "pierna-pernil-al-horno",
+          "nombre": "Pierna pernil al horno",
+          "precio": 52000,
+          "descripcion": "Jugosa pierna pernil de pollo deshuesada y horneada, bañada en salsa barbacoa con notas ahumadas, acompañada de papas crocantes y ensalada mediterránea.",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "pastas",
+      "nombre": "Pastas",
+      "platos": [
+        {
+          "id": "pasta-salmon-pizza",
+          "nombre": "Pasta salmón pizza",
+          "precio": 65000,
+          "descripcion": "Pasta cremosa con trozos de salmón, terminada al horno con cubierta crocante de masa de pizza.",
+          "available": true
+        },
+        {
+          "id": "pasta-a-la-bolonesa-y-tocineta-gratinada",
+          "nombre": "Pasta a la boloñesa y tocineta gratinada",
+          "precio": 50000,
+          "descripcion": "Pasta cremosa a la boloñesa y tocineta, gratinada con queso mozzarella y parmesano, acompañada de pan al horno con mantequilla finas hierbas.",
+          "available": true
+        },
+        {
+          "id": "spaguetti-a-la-napolitana-con-queso-di-burrata-y-parmesano",
+          "nombre": "Spaguetti a la napolitana con queso di burrata y parmesano",
+          "precio": 55900,
+          "descripcion": "Pasta spaguetti cremosa, en salsa napolitana de tomates frescos y albahaca, queso burrata y queso parmesano, acompañada de pan al horno.",
+          "foto": "fotos/spaguetti-a-la-napolitana-con-queso-di-burrata-y-parmesano.webp",
+          "insignia": "Experiencia en mesa",
+          "available": true
+        },
+        {
+          "id": "pasta-cremosa-a-la-marinera",
+          "nombre": "Pasta cremosa a la marinera",
+          "precio": 65000,
+          "descripcion": "Pasta cremosa al dente, realizada con mariscos frescos salteados, acompañada de chips de plátano crocante.",
+          "foto": "fotos/pasta-cremosa-a-la-marinera.webp",
+          "available": true
+        },
+        {
+          "id": "pasta-cremosa-de-champinones-con-lomito-de-res",
+          "nombre": "Pasta cremosa de champiñones con lomito de res",
+          "precio": 50000,
+          "descripcion": "Pasta cremosa de champiñones, trozos de lomo fino de res sellados al punto, acompañados de chips de plátano crocante.",
+          "available": true
+        },
+        {
+          "id": "ravioli-de-cachete-de-res-gratinados",
+          "nombre": "Ravioli de cachete de res gratinados",
+          "precio": 45800,
+          "descripcion": "Delicados raviolis de pasta fresca artesanal a la napolitana, rellenos de cachete de res, reducción balsámica y aceite de oliva, acompañados de pan integral de masa madre con mantequilla finas hierbas.",
+          "available": true
+        },
+        {
+          "id": "lasagna-al-horno-con-camarones-y-res",
+          "nombre": "Lasagna al horno con camarones y res",
+          "precio": 57000,
+          "descripcion": "Lasagna cremosa a la boloñesa al horno gratinada con camarones y langostino, acompañada de pan al horno con mantequilla finas hierbas. Perfumada con aceite de trufa y queso parmesano.",
+          "available": true
+        },
+        {
+          "id": "canellones-de-pollo-a-la-napolitana-gratinados",
+          "nombre": "Canellones de pollo a la napolitana gratinados",
+          "precio": 42000,
+          "descripcion": "Canellones de pasta rellenos de jugoso pollo, en salsa napolitana, gratinados con queso mozzarella y parmesano, acompañados de pan al horno con mantequilla finas hierbas.",
+          "available": true
+        },
+        {
+          "id": "pasta-cremosa-con-pollito-a-la-carbonara",
+          "nombre": "Pasta cremosa con pollito a la carbonara",
+          "precio": 38000,
+          "descripcion": "Pasta cremosa Alfredo, con trocitos de pollo a la plancha y tocineta. Acompañada de pan al horno y queso parmesano.",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "arroces",
+      "nombre": "Arroces",
+      "platos": [
+        {
+          "id": "arroz-mediterraneo-con-pancetta",
+          "nombre": "Arroz mediterráneo con pancetta",
+          "precio": 55000,
+          "descripcion": "Arroz mediterráneo con chorizo, pollo, camarón y panceta de cerdo crocante, acompañado de chips de plátano crocante y ensalada mediterránea.",
+          "available": true
+        },
+        {
+          "id": "arroz-cremoso-de-champinones-y-lomito-de-res",
+          "nombre": "Arroz cremoso de champiñones y lomito de res",
+          "precio": 49000,
+          "descripcion": "Risotto cremoso de champiñones, con trozos de lomito de res, acompañado de chips de plátano crocante y queso parmesano.",
+          "available": true
+        },
+        {
+          "id": "paella-mediterranea-con-tinta-de-calamar-y-pulpo-a-la-parrilla",
+          "nombre": "Paella mediterránea con tinta de calamar y pulpo a la parrilla",
+          "precio": 78900,
+          "descripcion": "Paella de mariscos en tinta de sepia, camarón, langostino y pulpo a la brasa, acompañada de ensalada mediterránea y chips de plátano crocante.",
+          "insignia": "Insignia del chef",
+          "available": true
+        },
+        {
+          "id": "paella-clasica-de-mariscos-y-res",
+          "nombre": "Paella clásica de mariscos y res",
+          "precio": 70900,
+          "descripcion": "Paella tradicional española de mariscos y carne de res, acompañada de ensalada de la casa mediterránea y chips de plátano crocantes.",
+          "insignia": "Insignia del chef",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "del-mar",
+      "nombre": "Del mar",
+      "platos": [
+        {
+          "id": "salmon-al-horno-con-camarones-y-pasta-cremosa",
+          "nombre": "Salmón al horno con camarones y pasta cremosa",
+          "precio": 65000,
+          "descripcion": "Filete de salmón fresco horneado a la perfección, bañado en salsa cremosa de camarones con un toque de vino blanco, servido sobre una cama de pasta cremosa, acompañado de vegetales al wok.",
+          "available": true
+        },
+        {
+          "id": "robalo-gratinado-a-la-marinera-en-salsa-de-curry-amarillo",
+          "nombre": "Robalo gratinado a la marinera en salsa de curry amarillo",
+          "precio": 85000,
+          "descripcion": "Filete de robalo horneado y gratinado, bañado en una cremosa salsa de curry amarillo con mariscos, acompañado de arroz blanco y chips de plátano crocantes.",
+          "available": true
+        },
+        {
+          "id": "parrillada-marisquera",
+          "nombre": "Parrillada marisquera",
+          "precio": 110000,
+          "descripcion": "Mariscada a la parrilla, pesca blanca, mix de mariscos, camarón, langostino, cola de mero y gambas, acompañada de arroz blanco, mazorca asada, plátanos crocantes y ensalada mediterránea.",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "cazuelas",
+      "nombre": "Cazuelas",
+      "platos": [
+        {
+          "id": "cazuela-de-curry-indio-de-mariscos",
+          "nombre": "Cazuela de curry indio de mariscos",
+          "precio": 65000,
+          "descripcion": "Cazuela de mariscos, pesca blanca, a base de curry amarillo indio cremoso con frutos secos, acompañada de arroz blanco, chips de plátano y banana crocante con mayonesa.",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "ensaladas",
+      "nombre": "Ensaladas y vegetarianos",
+      "platos": [
+        {
+          "id": "ensalada-cesar-pollo-res-y-camaron",
+          "nombre": "Ensalada César pollo, res y camarón",
+          "precio": 52000,
+          "descripcion": "Ensalada César, salsa César, crotones y parmesano, con pollo, camarón y lomo fino.",
+          "available": true
+        },
+        {
+          "id": "lasana-de-berenjenas-a-la-parmellana",
+          "nombre": "Lasaña de berenjenas a la parmellana",
+          "precio": 42000,
+          "descripcion": "Berenjenas a la parmellana al horno, con queso mozzarella y parmesano. Acompañada de pan integral de masa madre y miel artesanal.",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "pizzas",
+      "nombre": "Pizzas artesanales",
+      "platos": [
+        {
+          "id": "pizza-italiana-di-matambre-de-res",
+          "nombre": "Pizza italiana di matambre de res",
+          "precio": 38700,
+          "descripcion": "Pizza artesanal de masa madre, salsa napolitana, matambre de res, tomates margarita, mozzarella, pera y miel artesanal.",
+          "foto": "fotos/pizza-italiana-di-matambre-de-res.webp",
+          "fotoPorConfirmar": true,
+          "available": true
+        },
+        {
+          "id": "pizza-a-la-dinastia",
+          "nombre": "Pizza a la Dinastía",
+          "precio": 47000,
+          "descripcion": "Pizza artesanal de masa madre, salsa napolitana, mariscos y jamón serrano.",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "kids",
+      "nombre": "Menú kids",
+      "platos": [
+        {
+          "id": "mini-hamburguesas-de-res-y-queso",
+          "nombre": "Mini hamburguesas de res y queso",
+          "precio": 32000,
+          "descripcion": "Mini hamburguesas de res americanas con queso mozzarella, queso cheddar y tocineta, acompañadas de patatas artesanales rústicas y salsa de tomate.",
+          "available": true
+        },
+        {
+          "id": "nuggets-de-pollo-artesanales",
+          "nombre": "Nuggets de pollo artesanales",
+          "precio": 30000,
+          "descripcion": "Nuggets de pollo artesanales, acompañados de papas a la francesa, mermelada de frutos rojos y salsa de tomates.",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "postres",
+      "nombre": "Postres",
+      "platos": [
+        {
+          "id": "torta-de-chocolate-y-helado-flameada",
+          "nombre": "Torta de chocolate y helado flameada",
+          "precio": 29000,
+          "descripcion": "Torta de chocolate acompañada de helado, flameada en licor de whisky.",
+          "foto": "fotos/torta-de-chocolate-y-helado-flameada.webp",
+          "available": true
+        },
+        {
+          "id": "cheesecake-de-frutos-rojos",
+          "nombre": "Cheesecake de frutos rojos",
+          "precio": 19000,
+          "descripcion": "Cheesecake de frutos rojos con galleta artesanal, quemado en papel.",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "sangrias",
+      "nombre": "Sangrías",
+      "alcohol": true,
+      "platos": [
+        {
+          "id": "arbol-de-sangria-5-copas",
+          "nombre": "Árbol de sangría (5 copas)",
+          "precio": 95000,
+          "descripcion": "Vino a elección.",
+          "opciones": [
+            {
+              "nombre": "Vino",
+              "valores": [
+                "Tinto",
+                "Rosé",
+                "Blanco"
+              ]
+            }
+          ],
+          "available": true
+        },
+        {
+          "id": "copa-de-sangria-tinto",
+          "nombre": "Copa de sangría tinto",
+          "precio": 35000,
+          "available": true
+        },
+        {
+          "id": "copa-de-sangria-rose",
+          "nombre": "Copa de sangría rosé",
+          "precio": 38000,
+          "available": true
+        },
+        {
+          "id": "copa-de-sangria-blanco",
+          "nombre": "Copa de sangría blanco",
+          "precio": 38000,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "cocteles-clasicos",
+      "nombre": "Coctelería clásica",
+      "alcohol": true,
+      "platos": [
+        {
+          "id": "mojito-tradicional",
+          "nombre": "Mojito tradicional",
+          "precio": 35000,
+          "available": true
+        },
+        {
+          "id": "ron-zacapa",
+          "nombre": "Ron Zacapa",
+          "precio": 38900,
+          "descripcion": "Ron blanco, syrup de hierbabuena, limón.",
+          "available": true
+        },
+        {
+          "id": "dry-martini",
+          "nombre": "Dry Martini",
+          "precio": 38000,
+          "descripcion": "Ginebra, dry vermouth y aceitunas.",
+          "available": true
+        },
+        {
+          "id": "lychee-martini",
+          "nombre": "Lychee Martini",
+          "precio": 40000,
+          "descripcion": "Vodka, Soho, dry vermouth y lychee.",
+          "available": true
+        },
+        {
+          "id": "negroni",
+          "nombre": "Negroni",
+          "precio": 45000,
+          "descripcion": "Ginebra, Campari, dry vermouth rosso y naranja.",
+          "available": true
+        },
+        {
+          "id": "cosmopolitan",
+          "nombre": "Cosmopolitan",
+          "precio": 35000,
+          "descripcion": "Vodka, Cointreau y cranberry.",
+          "available": true
+        },
+        {
+          "id": "margarita",
+          "nombre": "Margarita",
+          "precio": 38000,
+          "descripcion": "Tequila, licor de naranja, limón.",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "cocteles-autor",
+      "nombre": "Cócteles de autor",
+      "alcohol": true,
+      "platos": [
+        {
+          "id": "estamos-a-mano",
+          "nombre": "Estamos a mano",
+          "precio": 38000,
+          "descripcion": "Vodka, mango, angostura y lychee.",
+          "available": true
+        },
+        {
+          "id": "hazana-de-perseo",
+          "nombre": "Hazaña de Perseo",
+          "precio": 38000,
+          "descripcion": "Ron Zacapa, granadina, durazno.",
+          "available": true
+        },
+        {
+          "id": "lagrimas-de-david",
+          "nombre": "Lágrimas de David",
+          "precio": 38000,
+          "descripcion": "Tequila, kiwi, manzana verde.",
+          "available": true
+        },
+        {
+          "id": "alas-en-llamas",
+          "nombre": "Alas en llamas",
+          "precio": 38000,
+          "descripcion": "Tequila, triple sec, frutos rojos y naranja.",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "vinos",
+      "nombre": "Cava de vinos",
+      "alcohol": true,
+      "platos": [
+        {
+          "id": "marques-de-riscal-tempranillo",
+          "nombre": "Marqués de Riscal Tempranillo",
+          "precio": 179800,
+          "descripcion": "Tinto.",
+          "available": true
+        },
+        {
+          "id": "pago-de-cirsus-oak-aged",
+          "nombre": "Pago de Cirsus Oak Aged",
+          "precio": 160000,
+          "descripcion": "Tinto.",
+          "available": true
+        },
+        {
+          "id": "zuccardi-malbec-reserva",
+          "nombre": "Zuccardi Malbec Reserva",
+          "precio": 175900,
+          "descripcion": "Tinto.",
+          "available": true
+        },
+        {
+          "id": "morande-estate-reserva-merlot",
+          "nombre": "Morandé Estate Reserva Merlot",
+          "precio": 118000,
+          "descripcion": "Tinto.",
+          "available": true
+        },
+        {
+          "id": "marques-de-riscal-rueda-verdejo",
+          "nombre": "Marqués de Riscal Rueda Verdejo",
+          "precio": 160000,
+          "descripcion": "Blanco.",
+          "available": true
+        },
+        {
+          "id": "santa-rosa-chardonnay",
+          "nombre": "Santa Rosa Chardonnay",
+          "precio": 120000,
+          "descripcion": "Blanco.",
+          "available": true
+        },
+        {
+          "id": "cerro-verde-sauvignon-blanc",
+          "nombre": "Cerro Verde Sauvignon Blanc",
+          "precio": 98000,
+          "descripcion": "Blanco.",
+          "available": true
+        },
+        {
+          "id": "veuve-clicquot",
+          "nombre": "Veuve Clicquot",
+          "precio": 720000,
+          "descripcion": "Espumante.",
+          "available": true
+        },
+        {
+          "id": "cava-jaume-serra",
+          "nombre": "Cava Jaume Serra",
+          "precio": 128000,
+          "descripcion": "Espumante.",
+          "available": true
+        },
+        {
+          "id": "sutter-home-white-zinfandel",
+          "nombre": "Sutter Home White Zinfandel",
+          "precio": 95000,
+          "descripcion": "Rosado.",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "ginebra",
+      "nombre": "Ginebra",
+      "alcohol": true,
+      "platos": [
+        {
+          "id": "tanqueray",
+          "nombre": "Tanqueray",
+          "precio": 37000,
+          "available": true
+        },
+        {
+          "id": "bombay",
+          "nombre": "Bombay",
+          "precio": 45000,
+          "available": true
+        },
+        {
+          "id": "hendrick-s",
+          "nombre": "Hendrick's",
+          "precio": 45000,
+          "available": true
+        },
+        {
+          "id": "london-no-1",
+          "nombre": "London No. 1",
+          "precio": 45000,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "cervezas",
+      "nombre": "Cervezas",
+      "alcohol": true,
+      "platos": [
+        {
+          "id": "club-dorada",
+          "nombre": "Club Dorada",
+          "precio": 9000,
+          "available": true
+        },
+        {
+          "id": "corona",
+          "nombre": "Corona",
+          "precio": 12000,
+          "available": true
+        },
+        {
+          "id": "estrella-galicia",
+          "nombre": "Estrella Galicia",
+          "precio": 18000,
+          "available": true
+        },
+        {
+          "id": "paulaner",
+          "nombre": "Paulaner",
+          "precio": 25000,
+          "available": true
+        },
+        {
+          "id": "liefmans",
+          "nombre": "Liefmans",
+          "precio": 23000,
+          "available": true
+        },
+        {
+          "id": "stella-artois",
+          "nombre": "Stella Artois",
+          "precio": 15000,
+          "available": true
+        },
+        {
+          "id": "3-cordilleras-rosada-artesanal-premium",
+          "nombre": "3 Cordilleras Rosada Artesanal Premium",
+          "precio": 10000,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "sodas",
+      "nombre": "Sodas italianas",
+      "platos": [
+        {
+          "id": "pina-kiwi-y-jengibre",
+          "nombre": "Piña, kiwi y jengibre",
+          "precio": 15000,
+          "available": true
+        },
+        {
+          "id": "lychee-limon-y-hierbabuena",
+          "nombre": "Lychee, limón y hierbabuena",
+          "precio": 15000,
+          "available": true
+        },
+        {
+          "id": "mora-cerezas-y-arandanos",
+          "nombre": "Mora, cerezas y arándanos",
+          "precio": 15000,
+          "available": true
+        },
+        {
+          "id": "mango-y-durazno",
+          "nombre": "Mango y durazno",
+          "precio": 15000,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "jugos",
+      "nombre": "Jugos naturales",
+      "platos": [
+        {
+          "id": "jugo-de-cholupa",
+          "nombre": "Jugo de cholupa",
+          "precio": 8500,
+          "available": true
+        },
+        {
+          "id": "jugo-de-frutos-rojos",
+          "nombre": "Jugo de frutos rojos",
+          "precio": 8500,
+          "available": true
+        },
+        {
+          "id": "limonada-natural",
+          "nombre": "Limonada natural",
+          "precio": 8500,
+          "available": true
+        },
+        {
+          "id": "limonada-de-lychee",
+          "nombre": "Limonada de lychee",
+          "precio": 16000,
+          "available": true
+        },
+        {
+          "id": "limonada-de-coco",
+          "nombre": "Limonada de coco",
+          "precio": 16000,
+          "available": true
+        },
+        {
+          "id": "limonada-de-cerezas",
+          "nombre": "Limonada de cerezas",
+          "precio": 16000,
+          "available": true
+        },
+        {
+          "id": "limonada-de-hierbabuena",
+          "nombre": "Limonada de hierbabuena",
+          "precio": 15000,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "aguas-gaseosas",
+      "nombre": "Agua y gaseosas",
+      "platos": [
+        {
+          "id": "agua-mineral-hatsu",
+          "nombre": "Agua mineral Hatsu",
+          "precio": 6500,
+          "available": true
+        },
+        {
+          "id": "agua-con-gas-hatsu",
+          "nombre": "Agua con gas Hatsu",
+          "precio": 6500,
+          "available": true
+        },
+        {
+          "id": "soda-bretana",
+          "nombre": "Soda Bretaña",
+          "precio": 6500,
+          "available": true
+        },
+        {
+          "id": "te-hatsu",
+          "nombre": "Té Hatsu",
+          "precio": 6500,
+          "available": true
+        },
+        {
+          "id": "coca-cola-original",
+          "nombre": "Coca-Cola Original",
+          "precio": 6000,
+          "available": true
+        },
+        {
+          "id": "coca-cola-zero",
+          "nombre": "Coca-Cola Zero",
+          "precio": 6000,
+          "available": true
+        },
+        {
+          "id": "ginger-canada-dry",
+          "nombre": "Ginger Canada Dry",
+          "precio": 6000,
+          "available": true
+        }
+      ]
+    }
+  ]
+}
