@@ -20,6 +20,8 @@ Ver en local: `python3 -m http.server 8000` en la raíz y abrir `/plantilla/inde
 
 Publicar: `python3 herramientas/armar.py dinastia` y subir `dist/dinastia/`. Con `--suelto` sale además un solo archivo para mostrar.
 
+GitHub Pages (https://iamsanviv.github.io/restaurante-dinastia-neiva/) muestra el `index.html` de la raíz, que sale de `--raiz`. Volver a correrlo si cambia `plantilla/index.html`.
+
 Cliente nuevo: copiar la estructura de `clientes/dinastia/` con su propio `config.json`.
 
 ## config.json

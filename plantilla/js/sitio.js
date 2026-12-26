@@ -2,7 +2,7 @@
    index.html?cliente=<carpeta> lee ../clientes/<carpeta>/; sin `cliente`, la carpeta donde está la página. */
 (async()=>{
 const cliente=(new URLSearchParams(location.search).get("cliente")||"").replace(/[^a-z0-9-]/g,"");
-const base=cliente?"../clientes/"+cliente+"/":"",suelto=window.DATOS; /* DATOS: versión de un solo archivo */
+const base=cliente?"../clientes/"+cliente+"/":document.documentElement.dataset.base||"",suelto=window.DATOS; /* DATOS: versión de un solo archivo */
 const ruta=f=>suelto?suelto.archivos[f]:base+f;
 let C;try{if(suelto)C=suelto.config;else{const q=await fetch(base+"config.json");if(!q.ok)throw 0;C=await q.json()}}catch{document.body.innerHTML='<p style="padding:40px;text-align:center">No se pudo cargar la carta. Recarga la página.</p>';return}
 const $=id=>document.getElementById(id);
@@ -11,7 +11,7 @@ const money=n=>"$"+Math.round(n).toLocaleString("es-CO");
 const r=document.documentElement.style,K=C.colores;
 r.setProperty("--p",K.vino);r.setProperty("--g",K.dorado);r.setProperty("--d",K.grafito);
 document.title=C.nombre+" "+C.subtitulo;
-$("bName").textContent=C.nombre;$("bSub").textContent=C.subtitulo;$("fName").textContent=C.nombre+" "+C.subtitulo;
+$("bName").textContent=C.nombre;$("bSub").textContent=C.subtitulo;$("fName").textContent=(C.demo?"Demostración, no es el sitio oficial · ":"")+C.nombre+" "+C.subtitulo;
 $("hKicker").textContent=C.portada.antetitulo;$("hTitle").textContent=C.portada.titulo;$("hText").textContent=C.portada.texto;
 $("vAddr").textContent=C.direccion||"";$("boxDir").hidden=!C.direccion;
 $("vPhone").textContent=C.whatsapp.replace(/^57(\d{3})(\d{3})(\d{4})$/,"$1 $2 $3");
