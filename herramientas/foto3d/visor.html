@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>__NOM__ en 3D</title>
+<style>:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;height:100%;background:#141113;color:#f3eee6;font-family:system-ui,sans-serif;overflow:hidden}#e{position:fixed;inset:0;background:radial-gradient(circle at 50% 55%,#4a1620,#141113 68%)}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}header{position:fixed;left:16px;right:16px;top:env(safe-area-inset-top,0);padding-top:16px;pointer-events:none}h1{font-size:20px;margin:0;font-weight:700}p{margin:4px 0 0;font-size:14px;color:#cfc5bd}footer{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font-size:14px;color:#cfc5bd;pointer-events:none}</style></head><body><div id="e"></div><header><h1>__NOM__</h1><p>Imagen ilustrativa</p></header><footer id="f">Arrastra para girar. Pellizca o usa la rueda para acercar.</footer>
+<script>/*THREE*/</script><script>
+const B=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,E=document.getElementById("e");
+let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){document.getElementById("f").textContent="Este equipo no puede mostrar 3D.";throw e}
+R.setPixelRatio(Math.min(devicePixelRatio,2));E.appendChild(R.domElement);const cv=R.domElement,S=new THREE.Scene,C=new THREE.PerspectiveCamera(30,1,.1,30);
+const g=new THREE.BufferGeometry;g.setAttribute("position",new THREE.BufferAttribute(new Int16Array(B("__P__")),3,true));g.setAttribute("uv",new THREE.BufferAttribute(new Uint16Array(B("__T__")),2,true));g.setIndex(new THREE.BufferAttribute(new __IDX__(B("__I__")),1));
+const T=new THREE.TextureLoader().load("__W__",()=>{window.listo=1;pinta()});T.flipY=false;T.anisotropy=R.capabilities.getMaxAnisotropy();
+const M=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:T,side:THREE.DoubleSide}));M.scale.setScalar(1.45);M.frustumCulled=false;S.add(M);
+const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d"),q=x.createRadialGradient(128,128,40,128,128,128);q.addColorStop(0,"rgba(0,0,0,.75)");q.addColorStop(.6,"rgba(0,0,0,.45)");q.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=q;x.fillRect(0,0,256,256);
+const s=new THREE.Mesh(new THREE.PlaneGeometry(4,4),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));s.rotation.x=-Math.PI/2;s.position.y=-.3;S.add(s);
+let a=1.75,e=.62,z=1,va=0,D=0,quieto=matchMedia("(prefers-reduced-motion:reduce)").matches,ult=-1e9,W=0,H=0;const P=new Map;let pd=0;
+function talla(){W=E.clientWidth;H=E.clientHeight;R.setSize(W,H,false);C.aspect=W/H;C.updateProjectionMatrix();const t=Math.tan(Math.PI/12);D=Math.max(1.55/(t*C.aspect),1.25/t);pinta()}
+function pinta(){const d=D/z;C.position.set(d*Math.cos(e)*Math.cos(a),d*Math.sin(e),-d*Math.cos(e)*Math.sin(a));C.lookAt(0,.02,0);R.render(S,C)}
+cv.onpointerdown=v=>{P.set(v.pointerId,[v.clientX,v.clientY]);cv.setPointerCapture(v.pointerId);va=0;pd=0};
+cv.onpointermove=v=>{const p=P.get(v.pointerId);if(!p)return;if(P.size===1){const dx=v.clientX-p[0];va=-dx*.008;a+=va;e=Math.min(1.45,Math.max(.3,e+(v.clientY-p[1])*.006))}P.set(v.pointerId,[v.clientX,v.clientY]);if(P.size===2){const[m,n]=[...P.values()],d=Math.hypot(m[0]-n[0],m[1]-n[1]);if(pd)z=Math.min(2.6,Math.max(.8,z*d/pd));pd=d}ult=performance.now();pinta()};
+cv.onpointerup=cv.onpointercancel=v=>{P.delete(v.pointerId);pd=0;ult=performance.now()};
+cv.addEventListener("wheel",v=>{v.preventDefault();z=Math.min(2.6,Math.max(.8,z*Math.exp(-v.deltaY*.001)));ult=performance.now();pinta()},{passive:false});
+addEventListener("keydown",v=>{const k={ArrowLeft:-.12,ArrowRight:.12}[v.key];if(k){a+=k;ult=performance.now();pinta()}});
+let t0=0;(function f(t){const dt=Math.min(.05,(t-t0)/1e3);t0=t;if(!P.size){if(Math.abs(va)>.0004){a+=va;va*=.94;pinta()}else if(!quieto&&t-ult>2500){a+=dt*.35;pinta()}}requestAnimationFrame(f)})(0);
+addEventListener("resize",talla);talla();window.mira=(A,Q=.62,Z=1)=>{quieto=true;va=0;a=A*Math.PI/180;e=Q;z=Z;pinta()};
+</script></body></html>
